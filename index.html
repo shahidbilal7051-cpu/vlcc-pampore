@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLCC Pampore | Beauty & Wellness Center</title>
+    <meta name="description" content="VLCC Pampore - Premium Beauty, Hair, Skin & Wellness Services in Pampore, Kashmir">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --primary-light: #FF8C5A;
+            --secondary: #1A1A2E;
+            --accent: #F7931E;
+            --white: #FFFFFF;
+            --light: #FFF5F0;
+            --gray: #6B7280;
+            --dark: #111827;
+            --bg: #FFFFFF;
+            --text: #111827;
+            --card-bg: #FFFFFF;
+            --section-bg: #FFF5F0;
+            --gradient: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            --shadow: 0 10px 40px rgba(255, 107, 53, 0.15);
+            --shadow-lg: 0 20px 60px rgba(255, 107, 53, 0.2);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0F0F1A;
+            --text: #F3F4F6;
+            --card-bg: #1A1A2E;
+            --section-bg: #16162A;
+            --light: #1E1E3A;
+            --gray: #9CA3AF;
+            --dark: #F3F4F6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* LOADER */
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s, visibility 0.5s; }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-logo { font-size: 4rem; font-weight: 800; color: var(--primary); letter-spacing: 4px; animation: pulse 1.5s infinite; }
+        .loader-text { font-size: 1.5rem; color: var(--secondary); letter-spacing: 8px; margin-top: 10px; }
+        .loader-bar { width: 200px; height: 4px; background: var(--light); border-radius: 2px; margin: 20px auto; overflow: hidden; }
+        .loader-progress { width: 0%; height: 100%; background: var(--gradient); border-radius: 2px; animation: loadProgress 2s ease forwards; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes loadProgress { 0% { width: 0%; } 100% { width: 100%; } }
+
+        /* NAVIGATION */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 12px 0; transition: all 0.3s ease; background: transparent; }
+        .navbar.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); padding: 8px 0; }
+        [data-theme="dark"] .navbar.scrolled { background: rgba(15,15,26,0.95); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 45px; height: 45px; background: var(--gradient); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-main { font-size: 1.5rem; font-weight: 800; color: var(--primary); line-height: 1; }
+        .logo-sub { font-size: 0.75rem; color: var(--gray); letter-spacing: 2px; font-weight: 500; }
+        .nav-center { display: flex; align-items: center; gap: 20px; }
+        .nav-datetime { display: flex; align-items: center; gap: 15px; font-size: 0.85rem; color: var(--white); font-weight: 500; }
+        .navbar.scrolled .nav-datetime { color: var(--text); }
+        .nav-datetime i { color: var(--primary); }
+        .nav-datetime span { display: flex; align-items: center; gap: 5px; }
+        .nav-menu { display: flex; list-style: none; gap: 25px; }
+        .nav-link { text-decoration: none; color: var(--white); font-weight: 500; font-size: 0.9rem; transition: all 0.3s ease; position: relative; }
+        .navbar.scrolled .nav-link { color: var(--text); }
+        .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary); transition: all 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .theme-toggle { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); color: var(--white); cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .theme-toggle:hover { background: var(--primary); border-color: var(--primary); }
+        .navbar.scrolled .theme-toggle { color: var(--text); border-color: var(--gray); }
+        .nav-cta { background: var(--gradient); color: var(--white); padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; box-shadow: var(--shadow); }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: var(--white); transition: all 0.3s ease; }
+        .navbar.scrolled .nav-toggle span { background: var(--text); }
+
+        /* HERO SLIDER */
+        .hero { position: relative; height: 100vh; overflow: hidden; }
+        .hero-slider { position: relative; height: 100%; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s ease; display: flex; align-items: center; }
+        .slide.active { opacity: 1; }
+        .slide-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .slide-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--white); animation: slideUp 1s ease forwards; opacity: 0; transform: translateY(30px); }
+        .slide.active .slide-content { opacity: 1; transform: translateY(0); }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        .slide-tag { display: inline-block; background: var(--primary); color: var(--white); padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .slide-title { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+        .slide-title .highlight { color: var(--primary); }
+        .slide-desc { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px; opacity: 0.9; }
+        .slide-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.3s ease; cursor: pointer; border: none; }
+        .btn-primary { background: var(--gradient); color: var(--white); box-shadow: var(--shadow); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--primary); }
+        .btn-full { width: 100%; justify-content: center; }
+
+        .slider-controls { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; z-index: 10; }
+        .slider-btn { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); color: var(--white); cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .slider-btn:hover { background: var(--primary); border-color: var(--primary); }
+        .slider-dots { display: flex; gap: 10px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s ease; }
+        .dot.active { background: var(--primary); width: 30px; border-radius: 6px; }
+
+        .scroll-down { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; }
+        .scroll-down a { color: var(--white); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 0.85rem; opacity: 0.7; transition: all 0.3s ease; }
+        .scroll-down a:hover { opacity: 1; }
+        .scroll-down i { font-size: 1.5rem; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+
+        /* SECTION STYLES */
+        section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-tag { display: inline-block; background: var(--light); color: var(--primary); padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--dark); margin-bottom: 15px; }
+        .section-title .highlight { color: var(--primary); }
+        .section-desc { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* ABOUT SECTION */
+        .about { background: var(--bg); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { position: relative; }
+        .image-frame { position: relative; }
+        .image-main { position: relative; z-index: 2; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
+        .image-main img { width: 100%; height: 500px; object-fit: cover; display: block; }
+        .image-accent { position: absolute; top: 30px; left: 30px; width: 100%; height: 100%; border: 3px solid var(--primary); border-radius: 20px; z-index: 1; }
+        .experience-badge { position: absolute; bottom: -20px; right: -20px; background: var(--gradient); color: var(--white); padding: 25px 30px; border-radius: 20px; text-align: center; box-shadow: var(--shadow-lg); z-index: 3; }
+        .exp-number { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1; }
+        .exp-text { font-size: 0.9rem; font-weight: 500; }
+        .about-text h3 { color: var(--primary); font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--dark); margin-bottom: 5px; }
+        .about-role { color: var(--gray); font-size: 1.1rem; margin-bottom: 25px; font-style: italic; }
+        .about-bio { margin-bottom: 30px; }
+        .about-bio p { margin-bottom: 15px; color: var(--gray); line-height: 1.8; }
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-item { display: flex; align-items: center; gap: 15px; padding: 20px; background: var(--light); border-radius: 15px; transition: all 0.3s ease; }
+        .stat-item:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .stat-item i { font-size: 1.5rem; color: var(--primary); width: 45px; height: 45px; background: var(--card-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .stat-number { display: block; font-size: 1.2rem; font-weight: 700; color: var(--dark); }
+        .stat-label { font-size: 0.85rem; color: var(--gray); }
+        .about-buttons { display: flex; gap: 15px; }
+
+        /* SERVICES SECTION */
+        .services { background: var(--section-bg); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; position: relative; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .service-icon { position: absolute; top: 20px; right: 20px; width: 50px; height: 50px; background: var(--gradient); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; z-index: 2; }
+        .service-image { height: 200px; overflow: hidden; }
+        .service-image img { width: 100%; height: 100%; object-fit: cover; transition: all 0.3s ease; }
+        .service-card:hover .service-image img { transform: scale(1.1); }
+        .service-card h3 { padding: 20px 20px 10px; font-size: 1.3rem; color: var(--dark); }
+        .service-card > p { padding: 0 20px; color: var(--gray); font-size: 0.9rem; margin-bottom: 15px; }
+        .service-list { list-style: none; padding: 0 20px; margin-bottom: 20px; }
+        .service-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 0.9rem; color: var(--gray); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        [data-theme="dark"] .service-list li { border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .service-list li i { color: var(--primary); font-size: 0.8rem; }
+        .service-link { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: var(--light); color: var(--primary); text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .service-link:hover { background: var(--primary); color: var(--white); }
+
+        /* GALLERY SECTION */
+        .gallery { background: var(--bg); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 20px; }
+        .gallery-item { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; }
+        .gallery-item.large { grid-row: span 2; grid-column: span 2; }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: all 0.3s ease; }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: var(--white); transform: translateY(100%); transition: all 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay h4 { font-size: 1.3rem; margin-bottom: 5px; }
+        .gallery-overlay p { font-size: 0.9rem; opacity: 0.9; }
+
+        /* TEAM SECTION */
+        .team { background: var(--section-bg); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .team-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .team-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .team-image { position: relative; height: 280px; overflow: hidden; }
+        .team-image img { width: 100%; height: 100%; object-fit: cover; transition: all 0.3s ease; }
+        .team-card:hover .team-image img { transform: scale(1.1); }
+        .team-social { position: absolute; bottom: -50px; left: 0; width: 100%; display: flex; justify-content: center; gap: 15px; transition: all 0.3s ease; }
+        .team-card:hover .team-social { bottom: 20px; }
+        .team-social a { width: 40px; height: 40px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); text-decoration: none; transition: all 0.3s ease; }
+        .team-social a:hover { background: var(--primary); color: var(--white); transform: translateY(-5px); }
+        .team-info { padding: 25px; text-align: center; }
+        .team-info h3 { font-size: 1.2rem; color: var(--dark); margin-bottom: 5px; }
+        .team-role { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+        .team-desc { color: var(--gray); font-size: 0.9rem; }
+
+        /* APPOINTMENT SECTION */
+        .appointment { background: var(--bg); }
+        .appointment-tabs { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
+        .tab-btn { display: flex; align-items: center; gap: 10px; padding: 15px 40px; border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .tab-btn.active, .tab-btn:hover { background: var(--gradient); color: var(--white); border-color: transparent; box-shadow: var(--shadow); }
+        .tab-btn i { font-size: 1.2rem; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .appointment-form-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; background: var(--card-bg); border-radius: 30px; overflow: hidden; box-shadow: var(--shadow-lg); }
+        .form-image { position: relative; min-height: 400px; }
+        .form-image img { width: 100%; height: 100%; object-fit: cover; }
+        .form-image-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: var(--white); }
+        .form-image-overlay h3 { font-size: 1.8rem; margin-bottom: 10px; }
+        .appointment-form { padding: 40px; }
+        .appointment-form h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+        .appointment-form h3 i { color: var(--primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 500; color: var(--dark); font-size: 0.95rem; }
+        .form-group label i { color: var(--primary); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 18px; border: 2px solid #e5e7eb; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 0.95rem; transition: all 0.3s ease; outline: none; background: var(--card-bg); color: var(--text); }
+        [data-theme="dark"] .form-group input, [data-theme="dark"] .form-group select, [data-theme="dark"] .form-group textarea { border-color: #2D2D44; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .service-options { display: grid; gap: 10px; }
+        .service-option { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border: 2px solid #e5e7eb; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; }
+        [data-theme="dark"] .service-option { border-color: #2D2D44; }
+        .service-option:hover { border-color: var(--primary-light); background: var(--light); }
+        .service-option input { display: none; }
+        .check-box { width: 20px; height: 20px; border: 2px solid var(--gray); border-radius: 5px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; flex-shrink: 0; }
+        .service-option input:checked + .check-box { background: var(--primary); border-color: var(--primary); }
+        .service-option input:checked + .check-box::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--white); font-size: 0.75rem; }
+        .service-option input:checked ~ .service-name { color: var(--primary); font-weight: 600; }
+        .service-name { flex: 1; font-size: 0.95rem; }
+        .service-time { font-size: 0.8rem; color: var(--gray); margin-left: 10px; }
+        .slot-info { display: flex; align-items: center; gap: 8px; padding: 10px 15px; background: var(--light); border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; color: var(--gray); }
+        .slot-info i { color: var(--primary); }
+        .slot-count { font-weight: 700; color: var(--primary); }
+        .time-slot-full { opacity: 0.4; pointer-events: none; position: relative; }
+        .time-slot-full::after { content: 'FULL'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+
+        /* CONTACT SECTION */
+        .contact { background: var(--section-bg); }
+        .contact-content { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; }
+        .contact-info { display: flex; flex-direction: column; gap: 25px; }
+        .contact-card { display: flex; align-items: flex-start; gap: 20px; padding: 25px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+        .contact-card:hover { transform: translateX(10px); box-shadow: var(--shadow); }
+        .contact-icon { width: 50px; height: 50px; background: var(--gradient); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; flex-shrink: 0; }
+        .contact-details h4 { font-size: 1.1rem; color: var(--dark); margin-bottom: 5px; }
+        .contact-details p { color: var(--gray); font-size: 0.95rem; line-height: 1.6; }
+        .contact-social { padding: 25px; background: var(--card-bg); border-radius: 20px; text-align: center; }
+        .contact-social h4 { margin-bottom: 15px; color: var(--dark); }
+        .social-links { display: flex; justify-content: center; gap: 15px; }
+        .social-link { width: 45px; height: 45px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); text-decoration: none; transition: all 0.3s ease; font-size: 1.1rem; }
+        .social-link:hover { background: var(--gradient); color: var(--white); transform: translateY(-5px); }
+        .contact-map { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); min-height: 400px; }
+        .contact-map iframe { width: 100%; height: 100%; border: 0; border-radius: 20px; }
+
+        /* FOOTER */
+        .footer { background: var(--secondary); color: var(--white); padding: 80px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 50px; }
+        .footer-brand .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .footer-logo i { font-size: 2rem; color: var(--primary); }
+        .footer-logo-main { display: block; font-size: 1.8rem; font-weight: 800; color: var(--white); }
+        .footer-logo-sub { display: block; font-size: 0.8rem; color: var(--gray); letter-spacing: 3px; }
+        .footer-brand p { color: var(--gray); font-size: 0.95rem; line-height: 1.8; margin-bottom: 20px; }
+        .footer-social { display: flex; gap: 15px; }
+        .footer-social a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: all 0.3s ease; }
+        .footer-social a:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-links h4 { font-size: 1.2rem; margin-bottom: 25px; color: var(--white); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--gray); text-decoration: none; transition: all 0.3s ease; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .footer-newsletter h4 { font-size: 1.2rem; margin-bottom: 15px; }
+        .footer-newsletter p { color: var(--gray); font-size: 0.95rem; margin-bottom: 20px; }
+        .newsletter-form { display: flex; gap: 10px; }
+        .newsletter-form input { flex: 1; padding: 12px 18px; border: 2px solid rgba(255,255,255,0.1); border-radius: 50px; background: rgba(255,255,255,0.05); color: var(--white); font-family: 'Poppins', sans-serif; outline: none; }
+        .newsletter-form input::placeholder { color: var(--gray); }
+        .newsletter-form button { width: 45px; height: 45px; background: var(--gradient); border: none; border-radius: 50%; color: var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .newsletter-form button:hover { transform: scale(1.1); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .footer-bottom p { color: var(--gray); font-size: 0.9rem; }
+        .footer-bottom i { color: var(--primary); }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float { position: fixed; bottom: 100px; right: 30px; width: 60px; height: 60px; background: #25D366; color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.8rem; box-shadow: 0 5px 20px rgba(37,211,102,0.4); transition: all 0.3s ease; z-index: 998; animation: whatsappPulse 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+        @keyframes whatsappPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); } 70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+        /* BACK TO TOP */
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--gradient); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.2rem; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .about-content, .appointment-form-wrapper, .contact-content { grid-template-columns: 1fr; }
+            .form-image { min-height: 250px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.large { grid-row: span 1; grid-column: span 2; }
+            .nav-center { display: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-toggle { display: flex; }
+            .nav-menu { position: fixed; top: 70px; right: -100%; width: 80%; height: calc(100vh - 70px); background: var(--bg); flex-direction: column; padding: 40px; transition: all 0.3s ease; box-shadow: -5px 0 30px rgba(0,0,0,0.1); }
+            .nav-menu.active { right: 0; }
+            .nav-link { color: var(--text); font-size: 1.1rem; }
+            .nav-cta { display: none; }
+            .slide-title { font-size: 2.5rem; }
+            .slide-desc { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .about-stats { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item.large, .gallery-item.wide { grid-column: span 1; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .form-row { grid-template-columns: 1fr; }
+            .appointment-tabs { flex-direction: column; align-items: center; }
+            .tab-btn { width: 100%; max-width: 300px; justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .slide-title { font-size: 2rem; }
+            .slide-buttons { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .experience-badge { right: 0; bottom: -10px; padding: 15px 20px; }
+            .exp-number { font-size: 1.8rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Loading Animation -->
+    <div class="loader" id="loader">
+        <div style="text-align: center;">
+            <div class="loader-logo">VLCC</div>
+            <div class="loader-text">PAMPORE</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-spa"></i></div>
+                <div class="logo-text">
+                    <span class="logo-main">VLCC</span>
+                    <span class="logo-sub">PAMPORE</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <div class="nav-datetime">
+                    <span><i class="fas fa-calendar-day"></i> <span id="navDate"></span></span>
+                    <span><i class="fas fa-clock"></i> <span id="navTime"></span></span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#team" class="nav-link">Our Team</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#appointment" class="nav-link">Appointment</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="#appointment" class="nav-cta"><i class="fas fa-calendar-check"></i> Book Now</a>
+                <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-tag">Welcome to VLCC Pampore</span>
+                    <h1 class="slide-title">Transform Your <span class="highlight">Beauty</span></h1>
+                    <p class="slide-desc">Premium beauty, hair, skin & wellness services in the heart of Pampore, Kashmir</p>
+                    <div class="slide-buttons">
+                        <a href="#appointment" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Book on WhatsApp</a>
+                        <a href="#services" class="btn btn-outline"><i class="fas fa-sparkles"></i> Explore Services</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1920');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-tag">Expert Hair Care</span>
+                    <h1 class="slide-title">Stylish <span class="highlight">Haircuts</span> & Spa</h1>
+                    <p class="slide-desc">Professional hair cutting, styling, coloring, and spa treatments for men & women</p>
+                    <div class="slide-buttons">
+                        <a href="#appointment" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Book on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-tag">Skin & Wellness</span>
+                    <h1 class="slide-title">Glow With <span class="highlight">Confidence</span></h1>
+                    <p class="slide-desc">Advanced facials, skin treatments, and wellness programs tailored just for you</p>
+                    <div class="slide-buttons">
+                        <a href="#appointment" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Book on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+            <div class="slider-dots" id="sliderDots">
+                <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="scroll-down"><a href="#about"><i class="fas fa-mouse"></i><span>Scroll Down</span></a></div>
+    </section>
+
+    <!-- About / Owner Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Us</span>
+                <h2 class="section-title">The Vision Behind <span class="highlight">VLCC Pampore</span></h2>
+                <p class="section-desc">Bringing India's leading beauty and wellness brand to Pampore, Kashmir</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-frame">
+                        <div class="image-main">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Adil Bhat - VLCC Pampore Owner">
+                        </div>
+                        <div class="image-accent"></div>
+                        <div class="experience-badge">
+                            <span class="exp-number">VLCC</span>
+                            <span class="exp-text">Authorized<br>Franchise</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Meet Our Owner</h3>
+                    <h2>Adil Bhat</h2>
+                    <p class="about-role">Owner & Director, VLCC Pampore</p>
+                    <div class="about-bio">
+                        <p>Adil Bhat is a proud resident of Pampore, Kashmir, who has brought India's most trusted beauty and wellness brand to the local community. With a vision to provide world-class beauty services right here in Pampore, he established VLCC Pampore to serve both men and women with premium treatments.</p>
+                        <p>Under his leadership, VLCC Pampore offers the complete range of VLCC services including hair care, skin treatments, bridal makeup, weight management, and advanced wellness programs - all delivered by certified professionals using VLCC's renowned products and techniques.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div><span class="stat-number">Pampore</span><span class="stat-label">Local Owner</span></div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-certificate"></i>
+                            <div><span class="stat-number">Certified</span><span class="stat-label">VLCC Franchise</span></div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div><span class="stat-number">Expert</span><span class="stat-label">Team</span></div>
+                        </div>
+                    </div>
+                    <div class="about-buttons">
+                        <a href="#services" class="btn btn-primary">Our Services</a>
+                        <a href="https://wa.me/919797967519" target="_blank" class="btn btn-outline" style="color: var(--dark); border-color: var(--dark);"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Services</span>
+                <h2 class="section-title">Premium <span class="highlight">Beauty</span> Services</h2>
+                <p class="section-desc">Complete range of beauty, hair, skin, and wellness services at VLCC Pampore</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cut"></i></div>
+                    <div class="service-image"><img src="https://kimi-web-img.moonshot.cn/img/d2i00yqiugujny.cloudfront.net/b25df16c847885f21d20c97875bab99a5b32f998.png" alt="Hair Cutting"></div>
+                    <h3>Hair Cutting & Styling</h3>
+                    <p>Professional haircuts for men & women, advanced styling, blow-dry, and hair treatments</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Men & Women Haircuts</li>
+                        <li><i class="fas fa-check"></i> Hair Styling & Blow Dry</li>
+                        <li><i class="fas fa-check"></i> Hair Coloring & Highlights</li>
+                        <li><i class="fas fa-check"></i> Keratin Treatment</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-spa"></i></div>
+                    <div class="service-image"><img src="https://kimi-web-img.moonshot.cn/img/www.vlccwellness.com/a03a1d245a6a07c577b199bf5e1d55466d1adaa5.jpg" alt="Hair Spa"></div>
+                    <h3>Hair Spa & Treatment</h3>
+                    <p>Deep conditioning, hair spa, keratin treatment, and hair fall solutions</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Deep Conditioning Spa</li>
+                        <li><i class="fas fa-check"></i> Keratin Smoothing</li>
+                        <li><i class="fas fa-check"></i> Anti-Hair Fall Treatment</li>
+                        <li><i class="fas fa-check"></i> Dandruff Treatment</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-face-smile"></i></div>
+                    <div class="service-image"><img src="https://kimi-web-img.moonshot.cn/img/vlcc.com/f5c72a8dcc601fde66fe6a45e42534bf8564145b" alt="Facial Treatment"></div>
+                    <h3>Facials & Skin Care</h3>
+                    <p>Luxury facials, skin treatments, and advanced dermatological services</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> VLCC Gold/Diamond Facial</li>
+                        <li><i class="fas fa-check"></i> Charcoal Glow Facial</li>
+                        <li><i class="fas fa-check"></i> Anti-Aging Treatment</li>
+                        <li><i class="fas fa-check"></i> Skin Brightening</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <div class="service-image"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400" alt="Waxing"></div>
+                    <h3>Waxing & Threading</h3>
+                    <p>Full body waxing, Rica wax, chocolate wax, and precision threading</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Full Body Waxing</li>
+                        <li><i class="fas fa-check"></i> Rica & Chocolate Wax</li>
+                        <li><i class="fas fa-check"></i> Eyebrow Threading</li>
+                        <li><i class="fas fa-check"></i> Upper Lips & Face</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hand"></i></div>
+                    <div class="service-image"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400" alt="Manicure Pedicure"></div>
+                    <h3>Manicure & Pedicure</h3>
+                    <p>Luxury hand and foot care with premium products and techniques</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Classic Manicure/Pedicure</li>
+                        <li><i class="fas fa-check"></i> Spa Manicure/Pedicure</li>
+                        <li><i class="fas fa-check"></i> Gel Nail Extensions</li>
+                        <li><i class="fas fa-check"></i> Nail Art & Design</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <div class="service-image"><img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=400" alt="Makeup"></div>
+                    <h3>Bridal & Party Makeup</h3>
+                    <p>Professional makeup for weddings, parties, and special occasions</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Bridal Makeup</li>
+                        <li><i class="fas fa-check"></i> Party Makeup</li>
+                        <li><i class="fas fa-check"></i> HD & Airbrush Makeup</li>
+                        <li><i class="fas fa-check"></i> Saree Draping</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-weight-scale"></i></div>
+                    <div class="service-image"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400" alt="Weight Management"></div>
+                    <h3>Weight Management</h3>
+                    <p>Scientific weight loss programs, body contouring, and slimming treatments</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Weight Loss Programs</li>
+                        <li><i class="fas fa-check"></i> Body Contouring</li>
+                        <li><i class="fas fa-check"></i> Cryolipolysis</li>
+                        <li><i class="fas fa-check"></i> Inch Loss Treatment</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-sun"></i></div>
+                    <div class="service-image"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400" alt="Skin Treatment"></div>
+                    <h3>Advanced Skin Treatments</h3>
+                    <p>Dermatological treatments for acne, pigmentation, and anti-aging</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Acne Treatment</li>
+                        <li><i class="fas fa-check"></i> Pigmentation Removal</li>
+                        <li><i class="fas fa-check"></i> Chemical Peels</li>
+                        <li><i class="fas fa-check"></i> PRP Treatment</li>
+                    </ul>
+                    <a href="#appointment" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Gallery</span>
+                <h2 class="section-title">Our <span class="highlight">Work</span></h2>
+                <p class="section-desc">See our transformations and salon ambiance</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                    <img src="https://kimi-web-img.moonshot.cn/img/content.jdmagicbox.com/9977bc58349c0891e7f7011a9410025a8b9100fd.jpg" alt="VLCC Salon Interior">
+                    <div class="gallery-overlay"><h4>Salon Interior</h4><p>Modern & Luxurious Space</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/d2i00yqiugujny.cloudfront.net/1c29ba77f9b4d0d96dad5bac09729b142f02468a.png" alt="Men Haircut">
+                    <div class="gallery-overlay"><h4>Men's Haircut</h4><p>Professional Styling</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/d2i00yqiugujny.cloudfront.net/b25df16c847885f21d20c97875bab99a5b32f998.png" alt="Women Haircut">
+                    <div class="gallery-overlay"><h4>Women's Styling</h4><p>Expert Hair Care</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.vlccwellness.com/a03a1d245a6a07c577b199bf5e1d55466d1adaa5.jpg" alt="Keratin Treatment">
+                    <div class="gallery-overlay"><h4>Keratin Treatment</h4><p>Smooth & Silky Hair</p></div>
+                </div>
+                <div class="gallery-item wide">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.mesmerisingbeauty.com/ea2d79b00f280e419fad0210396f8db6294e8646" alt="Facial Treatment">
+                    <div class="gallery-overlay"><h4>Gold Facial</h4><p>Premium Skin Care</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400" alt="Hair Spa">
+                    <div class="gallery-overlay"><h4>Hair Spa</h4><p>Deep Conditioning</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Experts</span>
+                <h2 class="section-title">Meet Our <span class="highlight">Team</span></h2>
+                <p class="section-desc">Professional and certified beauty experts at your service</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/content.jdmagicbox.com/a066fd78dfe0eedc60023a842e3e96483b10f0d1.jpg" alt="VLCC Team">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919797967519"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>VLCC Pampore Team</h3>
+                        <p class="team-role">Certified Beauty Professionals</p>
+                        <p class="team-desc">Our trained staff brings years of experience in beauty, hair, and wellness services.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Senior Stylist">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919797967519"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Senior Hair Stylist</h3>
+                        <p class="team-role">Hair Expert</p>
+                        <p class="team-desc">Specialized in modern haircuts, coloring, and advanced hair treatments.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400" alt="Skin Specialist">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919797967519"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Skin Specialist</h3>
+                        <p class="team-role">Dermatology Expert</p>
+                        <p class="team-desc">Expert in facials, skin treatments, and personalized skincare routines.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="Makeup Artist">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919797967519"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Bridal Makeup Artist</h3>
+                        <p class="team-role">Professional MUA</p>
+                        <p class="team-desc">Creating stunning bridal and party looks with premium products.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Book Now</span>
+                <h2 class="section-title">Book Your <span class="highlight">Appointment</span></h2>
+                <p class="section-desc">Choose your preferred service category and book via WhatsApp</p>
+            </div>
+            <div class="appointment-tabs">
+                <button class="tab-btn active" data-tab="male"><i class="fas fa-mars"></i><span>Male Services</span></button>
+                <button class="tab-btn" data-tab="female"><i class="fas fa-venus"></i><span>Female Services</span></button>
+            </div>
+
+            <!-- Male Appointment Form -->
+            <div class="tab-content active" id="male-tab">
+                <div class="appointment-form-wrapper">
+                    <div class="form-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/d2i00yqiugujny.cloudfront.net/1c29ba77f9b4d0d96dad5bac09729b142f02468a.png" alt="Men's Grooming">
+                        <div class="form-image-overlay"><h3>Men's Grooming</h3><p>Haircuts, beard styling, facials & more</p></div>
+                    </div>
+                    <form class="appointment-form" id="maleForm">
+                        <h3><i class="fas fa-mars"></i> Male Appointment</h3>
+
+                        <div class="slot-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Only <span class="slot-count">3</span> appointments available per hour. Book fast!</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" id="maleName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="malePhone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Date</label>
+                                <input type="date" id="maleDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-clock"></i> Select Time</label>
+                                <select id="maleTime" required onchange="checkAvailability('male')">
+                                    <option value="">Select Time</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">01:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                    <option value="18:00">06:00 PM</option>
+                                    <option value="19:00">07:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-cut"></i> Select Service & Duration</label>
+                            <div class="service-options">
+                                <label class="service-option">
+                                    <input type="checkbox" name="maleService" value="Hair Cut & Style" data-time="30 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Hair Cut & Style</span>
+                                    <span class="service-time">30 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="maleService" value="Beard Styling" data-time="20 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Beard Styling</span>
+                                    <span class="service-time">20 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="maleService" value="Men's Facial" data-time="45 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Men's Facial</span>
+                                    <span class="service-time">45 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="maleService" value="Hair Color" data-time="60 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Hair Color</span>
+                                    <span class="service-time">60 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="maleService" value="Hair Spa" data-time="45 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Hair Spa</span>
+                                    <span class="service-time">45 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="maleService" value="Face Clean Up" data-time="30 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Face Clean Up</span>
+                                    <span class="service-time">30 min</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Special Requests</label>
+                            <textarea id="maleNotes" placeholder="Any specific requirements..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-full" onclick="bookWhatsApp('male')">
+                            <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Female Appointment Form -->
+            <div class="tab-content" id="female-tab">
+                <div class="appointment-form-wrapper">
+                    <div class="form-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/d2i00yqiugujny.cloudfront.net/b25df16c847885f21d20c97875bab99a5b32f998.png" alt="Women's Beauty">
+                        <div class="form-image-overlay"><h3>Women's Beauty</h3><p>Hair, skin, makeup & wellness</p></div>
+                    </div>
+                    <form class="appointment-form" id="femaleForm">
+                        <h3><i class="fas fa-venus"></i> Female Appointment</h3>
+
+                        <div class="slot-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Only <span class="slot-count">3</span> appointments available per hour. Book fast!</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" id="femaleName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="femalePhone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Date</label>
+                                <input type="date" id="femaleDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-clock"></i> Select Time</label>
+                                <select id="femaleTime" required onchange="checkAvailability('female')">
+                                    <option value="">Select Time</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">01:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                    <option value="18:00">06:00 PM</option>
+                                    <option value="19:00">07:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-sparkles"></i> Select Service & Duration</label>
+                            <div class="service-options">
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Hair Cut & Style" data-time="45 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Hair Cut & Style</span>
+                                    <span class="service-time">45 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Facial Treatment" data-time="60 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Facial Treatment</span>
+                                    <span class="service-time">60 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Full Body Waxing" data-time="90 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Full Body Waxing</span>
+                                    <span class="service-time">90 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Hair Spa" data-time="60 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Hair Spa</span>
+                                    <span class="service-time">60 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Manicure & Pedicure" data-time="45 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Manicure & Pedicure</span>
+                                    <span class="service-time">45 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Party Makeup" data-time="90 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Party Makeup</span>
+                                    <span class="service-time">90 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Bridal Package" data-time="180 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Bridal Package</span>
+                                    <span class="service-time">180 min</span>
+                                </label>
+                                <label class="service-option">
+                                    <input type="checkbox" name="femaleService" value="Threading & Face" data-time="30 min">
+                                    <span class="check-box"></span>
+                                    <span class="service-name">Threading & Face</span>
+                                    <span class="service-time">30 min</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Special Requests</label>
+                            <textarea id="femaleNotes" placeholder="Any specific requirements..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-full" onclick="bookWhatsApp('female')">
+                            <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact <span class="highlight">Us</span></h2>
+                <p class="section-desc">Visit us at Pampore or reach out on WhatsApp for any queries</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>S.K Complex, Near Kadlabal Bridge<br>Pampore, Jammu & Kashmir 192121</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p>+91 97979 67519<br>Chat with us anytime!</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+91 97979 67519<br>+91 7006 123456</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-details">
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sat: 10:00 AM - 8:00 PM<br>Sunday: 11:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/919797967519" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3307.5!2d74.9127!3d34.0109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDAwJzM5LjMiTiA3NMKwNTQnNDUuNyJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-spa"></i>
+                        <div>
+                            <span class="footer-logo-main">VLCC</span>
+                            <span class="footer-logo-sub">PAMPORE</span>
+                        </div>
+                    </div>
+                    <p>India's leading beauty and wellness brand, proudly owned by Adil Bhat in Pampore, Kashmir.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919797967519"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#appointment">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Hair Cutting</a></li>
+                        <li><a href="#">Facials</a></li>
+                        <li><a href="#">Waxing</a></li>
+                        <li><a href="#">Bridal Makeup</a></li>
+                        <li><a href="#">Weight Management</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>WhatsApp Updates</h4>
+                    <p>Save our number for latest offers and updates</p>
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+                        <i class="fab fa-whatsapp" style="font-size: 1.5rem; color: #25D366;"></i>
+                        <div>
+                            <div style="font-weight: 600; color: var(--white);">+91 97979 67519</div>
+                            <div style="font-size: 0.8rem; color: var(--gray);">Adil Bhat - Owner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VLCC Pampore. Owned by Adil Bhat. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919797967519" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== LOADER =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // ===== NAVBAR SCROLL =====
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        navToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== DATE & TIME IN NAVBAR =====
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'short', day: 'numeric', month: 'short' };
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: true };
+            document.getElementById('navDate').textContent = now.toLocaleDateString('en-IN', dateOptions);
+            document.getElementById('navTime').textContent = now.toLocaleTimeString('en-IN', timeOptions);
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // ===== DARK/LIGHT MODE TOGGLE =====
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+
+        // Check saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // ===== HERO SLIDER =====
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        setInterval(nextSlide, 5000);
+
+        // ===== APPOINTMENT TABS =====
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                tabContents.forEach(c => c.classList.remove('active'));
+                document.getElementById(tab + '-tab').classList.add('active');
+            });
+        });
+
+        // ===== APPOINTMENT SLOTS MANAGEMENT =====
+        // Store booked slots (in real app, this would come from backend)
+        const bookedSlots = {};
+        const MAX_SLOTS_PER_HOUR = 3;
+
+        function checkAvailability(gender) {
+            const dateInput = document.getElementById(gender + 'Date');
+            const timeSelect = document.getElementById(gender + 'Time');
+
+            if (!dateInput.value || !timeSelect.value) return;
+
+            const slotKey = dateInput.value + '_' + timeSelect.value;
+            const currentBookings = bookedSlots[slotKey] || 0;
+            const remainingSlots = MAX_SLOTS_PER_HOUR - currentBookings;
+
+            // Update slot info display
+            const slotInfo = document.querySelector('#' + gender + '-tab .slot-info');
+            const slotCount = slotInfo.querySelector('.slot-count');
+
+            if (remainingSlots <= 0) {
+                slotCount.textContent = '0';
+                slotInfo.innerHTML = '<i class="fas fa-exclamation-circle"></i> <span style="color: var(--primary); font-weight: 600;">This slot is FULL! Please select another time.</span>';
+                timeSelect.style.borderColor = '#EF4444';
+            } else {
+                slotCount.textContent = remainingSlots;
+                slotInfo.innerHTML = '<i class="fas fa-info-circle"></i> <span>Only <span class="slot-count">' + remainingSlots + '</span> appointment' + (remainingSlots > 1 ? 's' : '') + ' available for this hour. Book fast!</span>';
+                timeSelect.style.borderColor = '';
+            }
+        }
+
+        // ===== WHATSAPP BOOKING =====
+        function bookWhatsApp(gender) {
+            const name = document.getElementById(gender + 'Name').value;
+            const phone = document.getElementById(gender + 'Phone').value;
+            const date = document.getElementById(gender + 'Date').value;
+            const time = document.getElementById(gender + 'Time').value;
+            const notes = document.getElementById(gender + 'Notes').value;
+
+            if (!name || !phone || !date || !time) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            // Check slot availability
+            const slotKey = date + '_' + time;
+            const currentBookings = bookedSlots[slotKey] || 0;
+            if (currentBookings >= MAX_SLOTS_PER_HOUR) {
+                alert('Sorry, this time slot is fully booked! Please select another time.');
+                return;
+            }
+
+            // Get selected services
+            const serviceCheckboxes = document.querySelectorAll('input[name="' + gender + 'Service"]:checked');
+            if (serviceCheckboxes.length === 0) {
+                alert('Please select at least one service!');
+                return;
+            }
+
+            let services = '';
+            let totalTime = 0;
+            serviceCheckboxes.forEach((cb, index) => {
+                const serviceName = cb.value;
+                const serviceTime = cb.dataset.time;
+                services += (index + 1) + '. ' + serviceName + ' (' + serviceTime + ')' + '%0A';
+            });
+
+            // Format date
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+            // Format time
+            const [hours, minutes] = time.split(':');
+            const hour12 = hours >= 12 ? hours - 12 : hours;
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const formattedTime = hour12 + ':' + minutes + ' ' + ampm;
+
+            // Build WhatsApp message
+            const message = 
+                '*VLCC Pampore - Appointment Booking*%0A%0A' +
+                '*Customer Details:*%0A' +
+                'Name: ' + name + '%0A' +
+                'Phone: ' + phone + '%0A' +
+                'Gender: ' + gender.charAt(0).toUpperCase() + gender.slice(1) + '%0A%0A' +
+                '*Appointment Details:*%0A' +
+                'Date: ' + formattedDate + '%0A' +
+                'Time: ' + formattedTime + '%0A%0A' +
+                '*Selected Services:*%0A' +
+                services + '%0A' +
+                (notes ? '*Special Requests:*%0A' + notes + '%0A%0A' : '%0A') +
+                'Please confirm my booking. Thank you!';
+
+            // Open WhatsApp
+            const whatsappUrl = 'https://wa.me/919797967519?text=' + message;
+            window.open(whatsappUrl, '_blank');
+
+            // Mark slot as booked (in real app, this would be server-side)
+            bookedSlots[slotKey] = currentBookings + 1;
+
+            // Reset form
+            document.getElementById(gender + 'Form').reset();
+            checkAvailability(gender);
+        }
+
+        // ===== ACTIVE NAVIGATION LINK =====
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== SET MIN DATE TO TODAY =====
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('maleDate').min = today;
+        document.getElementById('femaleDate').min = today;
+    </script>
+</body>
+</html>
